@@ -1,0 +1,13 @@
+module tb_twos_complement;
+    reg [3:0] in;
+    wire [3:0] out;
+
+    twos_complement uut(in, out);
+
+    initial begin
+        $dumpfile("twos.vcd"); $dumpvars(0, tb_twos_complement);
+        in = 4'b0010; #10;
+        in = 4'b1011; #10;
+        $finish;
+    end
+endmodule
